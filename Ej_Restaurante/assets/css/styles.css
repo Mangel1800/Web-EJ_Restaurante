@@ -1,0 +1,102 @@
+/* assets/css/styles.css */
+
+/* Variables de colores */
+:root {
+  --c-bg: #f8f6f1;       /* crema suave */
+  --c-main: #d14b3a;     /* rojo tomate */
+  --c-accent: #1b4332;   /* verde oscuro */
+  --c-dark: #121212;     /* negro */
+}
+
+/* Tipografías */
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  color: var(--c-dark);
+  background-color: var(--c-bg);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body > section,
+body > nav {
+  flex-shrink: 0;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Navbar */
+.navbar-dark .navbar-nav .nav-link {
+  transition: color .2s ease-in-out;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: var(--c-main);
+}
+
+.navbar-dark .navbar-nav .nav-link.active {
+  color: var(--c-main) !important;
+}
+
+/* Botón simple */
+.btn-type1 {
+  background-color: var(--c-accent);
+  color: #fff;
+  border-radius: .5rem;
+  transition: background-color .2s ease-in-out, transform .15s ease;
+}
+
+.btn-type1:hover {
+  background-color: #163b2b;
+  transform: translateY(-1px);
+}
+
+/* Hero (imagen de portada) */
+.hero {
+  min-height: 100vh;
+  background-image: 
+    linear-gradient(0deg, rgba(0,0,0,.45), rgba(0,0,0,.45)),
+    url("../img/portada.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+
+/* Responsivo simple */
+@media (max-width: 600px) {
+  .hero { min-height: 100vh; }
+  .hero h1 { font-size: 1.8rem; }
+  .hero h2 { font-size: 1rem; }
+}
+
+/* Galería */
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.galeria-grid .item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Contacto */
+.contacto-section form .form-control {
+  border-radius: .5rem;
+  border: 1px solid #ccc;
+}
+
+.contacto-section button.btn-type1 {
+  background-color: var(--c-accent);
+  border: none;
+  border-radius: .5rem;
+}
+.contacto-section button.btn-type1:hover {
+  background-color: #163b2b;
+}
